@@ -103,8 +103,8 @@
 
     var btn = document.createElement('button');
     btn.id = 'rtn-chat-btn';
-    btn.setAttribute('aria-label', 'Chat — price aur stock poochein');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#E9C767" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+    btn.setAttribute('aria-label', 'AI Help — price aur stock poochein');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4.6"/><circle cx="12" cy="3.4" r="1.1" fill="currentColor" stroke="none"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><circle cx="9" cy="13" r="0.7" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="0.7" fill="currentColor" stroke="none"/><path d="M9.6 16.2h4.8"/></svg><span>AI Help</span>';
 
     var panel = document.createElement('div');
     panel.id = 'rtn-chat-panel';
