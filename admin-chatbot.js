@@ -321,5 +321,60 @@
       input.value = '';
       answer(q);
     });
+
+    /* --- mic (voice input): Web Speech API — the button is only added
+       when the browser actually supports speech recognition. --- */
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      var micBtn = document.createElement('button');
+      micBtn.type = 'button';
+      micBtn.className = 'rtn-admin-mic';
+      micBtn.setAttribute('aria-label', 'Bol kar poochein');
+      micBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>';
+      form.insertBefore(micBtn, form.querySelector('button[type="submit"]'));
+      var rec = null, listening = false;
+      function setListening(on) {
+        listening = on;
+        micBtn.classList.toggle('listening', on);
+      }
+      function micFail() {
+        setListening(false);
+        addMsg('Mic nahi chala — likh kar pooch lein.', 'bot');
+      }
+      function submitQuery() {
+        if (!input.value.trim()) return;
+        if (typeof form.requestSubmit === 'function') { form.requestSubmit(); return; }
+        var ev;
+        try { ev = new Event('submit', { cancelable: true }); }
+        catch (e) { ev = document.createEvent('Event'); ev.initEvent('submit', true, true); }
+        form.dispatchEvent(ev);
+      }
+      micBtn.addEventListener('click', function () {
+        if (listening) {
+          if (rec) { try { rec.stop(); } catch (e) {} }
+          setListening(false);
+          return;
+        }
+        try {
+          rec = new SR();
+          rec.lang = 'ur-PK';
+          rec.interimResults = true;
+          rec.continuous = false;
+          rec.onresult = function (ev) {
+            var interim = '', finalText = '';
+            for (var i = ev.resultIndex; i < ev.results.length; i++) {
+              if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+              else interim += ev.results[i][0].transcript;
+            }
+            if (interim) input.value = interim;
+            if (finalText) { input.value = finalText; setListening(false); submitQuery(); }
+          };
+          rec.onerror = function () { micFail(); };
+          rec.onend = function () { setListening(false); };
+          setListening(true);
+          rec.start();
+        } catch (e) { micFail(); }
+      });
+    }
   } catch (e) { /* leave the portal exactly as it was */ }
 })();
