@@ -1,5 +1,5 @@
 // Service Worker for Raja One Stop Shop PWA
-const CACHE_NAME = 'raja-store-pwa-202612271950';
+const CACHE_NAME = 'raja-store-pwa-202612281735';
 // Product photos live in their own cache that survives app updates, so a
 // photo once seen on the phone opens instantly next time (cache-first).
 const IMAGE_CACHE = 'raja-product-images-v1';
